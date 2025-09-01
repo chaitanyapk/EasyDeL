@@ -54,7 +54,6 @@ from functools import cached_property, partial
 import chex
 import jax
 import numpy as np
-from eformer.loggings import get_logger
 from eformer.pytree import auto_pytree
 from jax import lax
 from jax import numpy as jnp
@@ -74,7 +73,11 @@ from easydel.inference.logits_process import (
     TopKLogitsWarper,
     TopPLogitsWarper,
 )
-from easydel.layers.caching import PagesCache, PagesCacheMetaData
+from easydel.layers.caching import (
+    PagesCache,
+    PagesCacheMetaData,
+)
+from easydel.utils.helpers import get_logger
 
 from ..base_config import EasyDeLBaseConfig
 from ..modeling_outputs import BeamSearchOutput, GreedySearchOutput, SampleOutput
@@ -1449,6 +1452,7 @@ class EasyGenerationMixin:
         for kwarg in ["attention_mask", "decoder_attention_mask"]:
             if kwarg in model_kwargs:
                 model_kwargs[kwarg] = flatten_beam_dim(model_kwargs[kwarg])
+        print(model_kwargs.keys())
 
         # initialize model specific kwargs
         model_kwargs = self.prepare_inputs_for_generation(
